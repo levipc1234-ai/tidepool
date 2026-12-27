@@ -49,9 +49,11 @@ function octopus(a,b){var i,k=1-hide*.4;el(a,b+40,55,8,'rgba(120,90,80,.2)');for
 function snail(a,b){el(a,b+36,62,8,'rgba(120,90,80,.2)');el(a,b+24,56,15,L,INK);el(a+14,b-8,38,36,C,INK);el(a+18,b-10,23,22,L,INK);el(a+21,b-11,10,9,C,INK);var k=1-hide*.7,s=Math.sin(t*2)*3;limb(a-36,b+18,a-46,b,a-44+s,b+18-32*k,5,L);limb(a-24,b+16,a-22,b,a-18+s,b+16-30*k,5,L);face(a-32,b+22,9,.55)}
 function shrimp(a,b){var i,w=Math.sin(t*7)*3*(1-hide);el(a,b+40,55,7,'rgba(120,90,80,.2)');for(i=0;i<5;i++)limb(a-14+i*9,b+14,a-18+i*9,b+28,a-20+i*9+(i%2?w:-w),b+36,4,C);for(i=4;i>0;i--)el(a-12+i*13,b+i*i*1.5-6,16-i,18-i*2,i%2?C:L,INK);el(a+52,b+24,7,14,C,INK,-.9);limb(a-28,b-18,a-36,b-62,a+6,b-52+w,2,C);limb(a-34,b-16,a-64,b-50,a-60+w,b-18,2,C);el(a-18,b-2,27,24,C,INK);face(a-22,b-3,10,.65)}
 function jelly(a,b){var i,p=Math.sin(t*2.5)*3;for(i=-2;i<3;i++)limb(a+i*11,b+8,a+i*11+Math.sin(t*3+i)*12,b+28,a+i*12,b+46-hide*24,5,C);el(a,b-6,34+p,27-p,L,INK);el(a-17,b-19,7,4,'#fff',null,-.6);face(a,b-7,12,.7)}
-var KIND=[[anemone,urchin,octopus],[star,chiton,snail],[crab,shore,shrimp],[sculpin,nudi,jelly]];
-// 54 looks per spot (3 shapes x 6 colors x 3 markings), 216 in all; 7 shares no factor with 54
-function show(slot,a,b,d){var n=(day*7+slot*5)%54,p=PAL[Math.floor(n/3)%6];C=p[0];L=p[1];MARK=Math.floor(n/18);KIND[slot][n%3](a,b,d)}
+function slug(a,b){var s,k=1-hide*.65,w=Math.sin(t*2)*3;el(a,b+40,68,8,'rgba(120,90,80,.2)');el(a+14,b+30,56+w,13,C,INK);el(a+22,b+17,38,21,C,INK);el(a+30,b+9,8,6,L);el(a+12,b+14,5,4,L);
+ for(s=-1;s<2;s+=2){var e=a-30+s*17,f=b+4-36*k+Math.sin(t*2+s)*3;limb(a-30+s*9,b+4,e,b-10,e,f,7,C);el(e,f,7,7,L,INK)}el(a-30,b+17,28,25,C,INK);face(a-30,b+14,10,.75)}
+var KIND=[[anemone,urchin,octopus],[star,chiton,snail],[crab,shore,shrimp,slug],[sculpin,nudi,jelly]];
+// 18 looks per animal (6 colors x 3 markings), 234 in all; 7 shares no factor with 54 or 72
+function show(slot,a,b,d){var n=(day*7+slot*5)%(KIND[slot].length*18),p=PAL[Math.floor(n/KIND[slot].length)%6];C=p[0];L=p[1];MARK=Math.floor(n/(KIND[slot].length*6));KIND[slot][n%KIND[slot].length](a,b,d)}
 function draw(){var a,b;t+=.04;shy=Math.max(0,shy-.04);hide+=((shy>0?1:0)-hide)*.18;level+=((low?1:0)-level)*.03;scene();
  show(0,82,262);show(1,398,252);show(2,240+Math.sin(t*.3)*55,238);
  b=Math.cos(t*.2)>0?1:-1;show(3,240+Math.sin(t*.2)*165,76+Math.sin(t*.7)*12+level*50,b);
