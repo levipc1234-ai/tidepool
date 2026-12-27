@@ -59,7 +59,14 @@ function draw(){var a,b;t+=.04;shy=Math.max(0,shy-.04);hide+=((shy>0?1:0)-hide)*
  b=Math.cos(t*.2)>0?1:-1;show(3,240+Math.sin(t*.2)*165,76+Math.sin(t*.7)*12+level*50,b);
  var top=16+level*62;x.fillStyle='rgba(255,240,205,'+level*.45+')';x.fillRect(0,0,480,top);x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();for(a=0;a<=484;a+=12)x.lineTo(a,top+Math.sin(a*.04+t*2)*4);x.stroke();
  if(night){x.fillStyle='rgba(90,80,190,.16)';x.fillRect(0,0,480,320);for(a=0;a<16;a++)el((a*137)%480,40+(a*89)%220+Math.sin(t+a)*6,2,2,'#fff6b0')}}
-function touch(e){e.preventDefault();shy=2}
+// sounds are made on the fly, so there are no audio files to save
+var AC=window.AudioContext||window.webkitAudioContext,au=null;
+function vol(v){var g=au.createGain?au.createGain():au.createGainNode();g.gain.value=v*(night?.4:1);g.connect(au.destination);return g}
+function bubble(when){var o=au.createOscillator(),g=vol(0),s=au.currentTime+when,f=300+Math.random()*400;o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(f*2.5,s+.09);g.gain.setValueAtTime(.001,s);g.gain.linearRampToValueAtTime(night?.05:.12,s+.015);g.gain.exponentialRampToValueAtTime(.001,s+.11);o.connect(g);if(o.start){o.start(s);o.stop(s+.13)}else{o.noteOn(s);o.noteOff(s+.13)}}
+function splash(){var n=Math.floor(au.sampleRate*.35),b=au.createBuffer(1,n,au.sampleRate),d=b.getChannelData(0),i,last=0;for(i=0;i<n;i++){last+=(Math.random()*2-1-last)*.25;d[i]=last*Math.pow(1-i/n,3)}var src=au.createBufferSource();src.buffer=b;src.connect(vol(.5));if(src.start)src.start(0);else src.noteOn(0)}
+function sound(){if(!AC)return;if(!au)au=new AC();if(au.resume)au.resume();splash();bubble(.08);bubble(.2);bubble(.29)}
+setInterval(function(){if(au&&Math.random()<.35){bubble(0);if(Math.random()<.5)bubble(.13)}},2500);
+function touch(e){e.preventDefault();shy=2;sound()}
 function clock(){var d=new Date(),h=d.getHours();day=Math.floor((d.getTime()/60000-d.getTimezoneOffset())/1440);night=h>=20||h<7;low=Math.cos(d.getTime()/44712000*2*Math.PI)>.5}
 c.addEventListener('touchstart',touch,false);c.addEventListener('mousedown',touch,false);
 document.addEventListener('touchmove',function(e){e.preventDefault()},false);
